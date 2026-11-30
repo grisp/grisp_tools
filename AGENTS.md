@@ -1,15 +1,5 @@
 # Release instructions
 
-## Before a release
-
-1. Make sure that [release.yml](.github/workflows/release.yml) is on the default branch.
-2. Use a GitHub CLI account with write access to `grisp/grisp_tools`.
-3. Make sure that CI passed for the commit on the default branch.
-4. Make sure that Hex Workload Identity uses `grisp/grisp_tools`, `release.yml`, and the `release` environment.
-
-The GitHub `release` environment supplies the `RELEASE_SIGNING_KEY` secret and the `RELEASE_SIGNING_EMAIL` variable.
-The `RELEASE_GPG_KEY_PASSPHRASE` secret supplies the passphrase for a protected key.
-
 ## Send a release request
 
 1. Replace `X.Y.Z` with the version that the user gives.
@@ -43,7 +33,7 @@ belongs to that run.
 
 1. Copy `.github/workflows/release.yml` to the default branch of the target repository.
 2. Copy `.github/cliff.toml` to the same branch.
-3. Set up the GitHub `release` environment with the signing settings above.
+3. Use the signing settings in [release.yml](.github/workflows/release.yml) when you configure the GitHub `release` environment.
 4. Set up Hex Workload Identity for the target repository, `release.yml`, and the `release` environment.
 5. Use the target repository name in the release command.
 
